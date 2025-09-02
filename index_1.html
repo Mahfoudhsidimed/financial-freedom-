@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0A192F">
+    <title>Financial Freedom (FCF)</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- PWA Meta Tags -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="FCF App">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1 class="app-title">Financial Freedom</h1>
+                <div class="fcf-balance">
+                    <span class="balance-label">رصيد FCF</span>
+                    <span class="balance-amount" id="headerBalance">1.00</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- الصفحة الرئيسية -->
+            <div id="homePage" class="page active">
+                <!-- لوحة التحكم الجديدة -->
+                <div class="dashboard-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-chart-line"></i>
+                        لوحة التحكم
+                    </h2>
+                    
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card balance-card">
+                            <div class="card-header">
+                                <i class="fas fa-wallet"></i>
+                                <span>الرصيد الإجمالي</span>
+                            </div>
+                            <div class="card-content">
+                                <div class="balance-display">
+                                    <span class="balance-amount" id="totalBalance">1.00</span>
+                                    <span class="balance-currency">FCF</span>
+                                </div>
+                                <div class="balance-usd">
+                                    ≈ $<span id="balanceUSD">0.55</span>
+                                </div>
+                                <div class="balance-change positive">
+                                    <i class="fas fa-arrow-up"></i>
+                                    +12.5% اليوم
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card mining-card">
+                            <div class="card-header">
+                                <i class="fas fa-pickaxe"></i>
+                                <span>حالة التعدين</span>
+                            </div>
+                            <div class="card-content">
+                                <div class="mining-status" id="miningStatus">
+                                    <span class="status-text">متوقف</span>
+                                    <div class="status-indicator"></div>
+                                </div>
+                                <div class="mining-rate">
+                                    0.5 FCF/ساعة
+                                </div>
+                                <div class="mining-progress">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" id="miningProgress"></div>
+                                    </div>
+                                    <span class="progress-text" id="miningProgressText">0%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card earnings-card">
+                            <div class="card-header">
+                                <i class="fas fa-chart-pie"></i>
+                                <span>الأرباح اليومية</span>
+                            </div>
+                            <div class="card-content">
+                                <div class="earnings-amount">
+                                    <span id="dailyEarnings">0.12</span> FCF
+                                </div>
+                                <div class="earnings-breakdown">
+                                    <div class="earning-item">
+                                        <span class="earning-label">التعدين</span>
+                                        <span class="earning-value">0.08 FCF</span>
+                                    </div>
+                                    <div class="earning-item">
+                                        <span class="earning-label">الاستثمار</span>
+                                        <span class="earning-value">0.04 FCF</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card network-card">
+                            <div class="card-header">
+                                <i class="fas fa-users"></i>
+                                <span>شبكة الإحالة</span>
+                            </div>
+                            <div class="card-content">
+                                <div class="network-stats">
+                                    <div class="network-item">
+                                        <span class="network-number" id="referralCount">0</span>
+                                        <span class="network-label">أصدقاء مدعوين</span>
+                                    </div>
+                                    <div class="network-item">
+                                        <span class="network-number" id="referralEarnings">0.00</span>
+                                        <span class="network-label">أرباح الإحالة</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الرسم البياني للرصيد -->
+                <div class="chart-section">
+                    <h3 class="chart-title">
+                        <i class="fas fa-chart-area"></i>
+                        تطور الرصيد (آخر 7 أيام)
+                    </h3>
+                    <div class="chart-container">
+                        <canvas id="balanceChart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+
+                <div class="welcome-section">
+                    <div class="welcome-card">
+                        <div class="welcome-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <h2>مرحباً بك في Financial Freedom</h2>
+                        <p>ابدأ رحلتك نحو الحرية المالية من خلال تعدين عملة FCF</p>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <i class="fas fa-users"></i>
+                                <span class="stat-number" id="activeUsers">1,250</span>
+                                <span class="stat-label">مستخدم نشط</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-coins"></i>
+                                <span class="stat-number" id="totalMined">0.00</span>
+                                <span class="stat-label">FCF معدنة</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- إحصائيات سريعة -->
+                <div class="quick-stats">
+                    <h3 style="color: var(--secondary-color); margin-bottom: 15px; text-align: center;">الإحصائيات السريعة</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <i class="fas fa-chart-line"></i>
+                            <span class="stat-number">$0.50</span>
+                            <span class="stat-label">سعر FCF</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-clock"></i>
+                            <span class="stat-number" id="miningTime">00:00</span>
+                            <span class="stat-label">وقت التعدين</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- أخبار وتحديثات -->
+                <div class="news-section">
+                    <h3 style="color: var(--secondary-color); margin-bottom: 15px; text-align: center;">آخر الأخبار</h3>
+                    <div class="news-card" style="background: var(--card-background); border-radius: 12px; padding: 15px; border: 1px solid rgba(255, 215, 0, 0.2);">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px;">
+                            <i class="fas fa-bullhorn" style="color: var(--secondary-color);"></i>
+                            <span style="color: var(--secondary-color); font-weight: 600;">إعلان مهم</span>
+                        </div>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">
+                            تم إطلاق نظام الاستثمار الجديد! يمكنك الآن استثمار عملات FCF والحصول على عوائد يومية بمعدل 12% سنوياً.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- صفحة التعدين -->
+            <div id="miningPage" class="page">
+                <div class="mining-section">
+                    <div class="mining-status">
+                        <h2>حالة التعدين</h2>
+                        
+                        <div class="mining-progress">
+                            <div class="progress-circle" id="progressCircle">
+                                <div class="progress-inner">
+                                    <div class="progress-text" id="miningTimer">00:00</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mining-stats">
+                            <div class="stat">
+                                <span class="stat-label">معدل التعدين</span>
+                                <span class="stat-value" id="miningRate">0.5 FCF/ساعة</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">إجمالي المعدن</span>
+                                <span class="stat-value" id="totalMinedStat">0 FCF</span>
+                            </div>
+                        </div>
+
+                        <button class="mining-btn" id="miningBtn">
+                            <i class="fas fa-play"></i>
+                            <span>بدء التعدين</span>
+                        </button>
+
+                        <!-- معلومات إضافية -->
+                        <div class="mining-info" style="margin-top: 20px;">
+                            <div style="background: rgba(255, 215, 0, 0.1); border-radius: 12px; padding: 15px; border: 1px solid rgba(255, 215, 0, 0.2);">
+                                <h4 style="color: var(--secondary-color); margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+                                    <i class="fas fa-info-circle"></i>
+                                    معلومات التعدين
+                                </h4>
+                                <ul style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.6;">
+                                    <li>• يمكنك تعدين 0.5 FCF كل ساعة</li>
+                                    <li>• التعدين يتوقف تلقائياً بعد 24 ساعة</li>
+                                    <li>• يمكنك إيقاف التعدين في أي وقت</li>
+                                    <li>• العملات المعدنة تضاف تلقائياً لمحفظتك</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- صفحة المحفظة -->
+            <div id="walletPage" class="page">
+                <div class="balance-card">
+                    <h2>رصيد المحفظة</h2>
+                    <div class="balance-display">
+                        <div class="fcf-amount" id="fcfBalance">1.00 FCF</div>
+                        <div class="usd-amount" id="usdBalance">$0.50</div>
+                    </div>
+                </div>
+
+                <div class="wallet-actions">
+                    <button class="action-btn deposit-btn" onclick="openModal('depositModal')">
+                        <i class="fas fa-plus"></i>
+                        إيداع
+                    </button>
+                    <button class="action-btn withdraw-btn" onclick="openModal('withdrawModal')">
+                        <i class="fas fa-minus"></i>
+                        سحب
+                    </button>
+                </div>
+
+                <div class="transactions-section">
+                    <h3>المعاملات الأخيرة</h3>
+                    <div class="transactions-list" id="transactionsList">
+                        <div class="transaction-item" style="display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(255, 215, 0, 0.1);">
+                            <div>
+                                <div style="color: var(--text-primary); font-weight: 600; margin-bottom: 4px;">مكافأة الترحيب</div>
+                                <div style="color: var(--text-secondary); font-size: 0.8rem;">٩‏/٣‏/١٤٤٧ هـ</div>
+                            </div>
+                            <div style="color: var(--success-color); font-weight: 600;">+1.00 FCF</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- إحصائيات المحفظة -->
+                <div class="wallet-stats" style="margin-top: 20px;">
+                    <h3 style="color: var(--secondary-color); margin-bottom: 15px;">إحصائيات المحفظة</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <i class="fas fa-arrow-up"></i>
+                            <span class="stat-number" id="totalDeposits">0.00</span>
+                            <span class="stat-label">إجمالي الإيداعات</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-arrow-down"></i>
+                            <span class="stat-number" id="totalWithdrawals">0.00</span>
+                            <span class="stat-label">إجمالي السحوبات</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- صفحة الشبكة -->
+            <div id="networkPage" class="page">
+                <div class="referral-stats">
+                    <h2>إحصائيات الإحالة</h2>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-coins"></i>
+                            <div class="stat-value" id="referralEarnings">0.00</div>
+                            <div class="stat-label">أرباح الإحالة</div>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <div class="stat-value" id="invitedFriends">0</div>
+                            <div class="stat-label">أصدقاء مدعوين</div>
+                        </div>
+                    </div>
+
+                    <button class="invite-btn" onclick="openModal('inviteModal')">
+                        <i class="fas fa-share"></i>
+                        دعوة الأصدقاء
+                    </button>
+                </div>
+
+                <div class="friends-list">
+                    <h3>الأصدقاء المدعوين</h3>
+                    <div class="friends-container" id="friendsList">
+                        <div class="empty-state">
+                            <i class="fas fa-user-friends"></i>
+                            <p>لم تتم أي إحالة بعد</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- معلومات برنامج الإحالة -->
+                <div class="referral-info" style="margin-top: 20px;">
+                    <div style="background: rgba(255, 215, 0, 0.1); border-radius: 12px; padding: 15px; border: 1px solid rgba(255, 215, 0, 0.2);">
+                        <h4 style="color: var(--secondary-color); margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+                            <i class="fas fa-gift"></i>
+                            مكافآت الإحالة
+                        </h4>
+                        <ul style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.6;">
+                            <li>• احصل على 0.1 FCF لكل صديق تدعوه</li>
+                            <li>• احصل على 10% من أرباح تعدين أصدقائك</li>
+                            <li>• مكافآت إضافية عند الوصول لـ 10 أصدقاء</li>
+                            <li>• لا يوجد حد أقصى لعدد الدعوات</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- صفحة الإعدادات -->
+            <div id="settingsPage" class="page">
+                <div class="settings-section">
+                    <h2>الإعدادات</h2>
+                    
+                    <div class="settings-list">
+                        <div class="setting-item" onclick="openModal('rewardsModal')">
+                            <i class="fas fa-gift"></i>
+                            <span>المكافآت والجوائز</span>
+                            <i class="fas fa-chevron-left"></i>
+                        </div>
+                        
+                        <div class="setting-item" onclick="openModal('achievementsModal')">
+                            <i class="fas fa-trophy"></i>
+                            <span>الإنجازات</span>
+                            <i class="fas fa-chevron-left"></i>
+                        </div>
+                        
+                        <div class="setting-item" onclick="openModal('analyticsModal')">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>الإحصائيات التفصيلية</span>
+                            <i class="fas fa-chevron-left"></i>
+                        </div>
+                        
+                        <div class="setting-item" onclick="openModal('profileModal')">
+                            <i class="fas fa-user"></i>
+                            <span>الملف الشخصي</span>
+                            <i class="fas fa-chevron-left"></i>
+                        </div>
+                        
+                        <div class="setting-item" onclick="openModal('securityModal')">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>الأمان</span>
+                            <i class="fas fa-chevron-left"></i>
+                        </div>
+                        
+                        <div class="setting-item" onclick="openModal('languageModal')">
+                            <i class="fas fa-language"></i>
+                            <span>اللغة</span>
+                            <i class="fas fa-chevron-left"></i>
+                        </div>
+                        
+                        <div class="setting-item" onclick="openModal('supportModal')">
+                            <i class="fas fa-headset"></i>
+                            <span>الدعم الفني</span>
+                            <i class="fas fa-chevron-left"></i>
+                        </div>
+
+                        <div class="setting-item" onclick="toggleDarkMode()">
+                            <i class="fas fa-moon"></i>
+                            <span>الوضع المظلم</span>
+                            <i class="fas fa-toggle-off" id="darkModeToggle"></i>
+                        </div>
+
+                        <div class="setting-item" onclick="openModal('notificationsModal')">
+                            <i class="fas fa-bell"></i>
+                            <span>الإشعارات</span>
+                            <i class="fas fa-chevron-left"></i>
+                        </div>
+
+                        <div class="setting-item" onclick="openModal('aboutModal')">
+                            <i class="fas fa-info-circle"></i>
+                            <span>حول التطبيق</span>
+                            <i class="fas fa-chevron-left"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" data-page="homePage">
+                <i class="fas fa-home"></i>
+                <span>الرئيسية</span>
+            </div>
+            <div class="nav-item" data-page="miningPage">
+                <i class="fas fa-pickaxe"></i>
+                <span>التعدين</span>
+            </div>
+            <div class="nav-item" data-page="walletPage">
+                <i class="fas fa-wallet"></i>
+                <span>المحفظة</span>
+            </div>
+            <div class="nav-item" data-page="networkPage">
+                <i class="fas fa-users"></i>
+                <span>الشبكة</span>
+            </div>
+            <div class="nav-item" data-page="settingsPage">
+                <i class="fas fa-cog"></i>
+                <span>الإعدادات</span>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Modals -->
+    <!-- Modal الإيداع -->
+    <div id="depositModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>إيداع FCF</h3>
+                <button class="close-btn" onclick="closeModal('depositModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>لإيداع عملات FCF، استخدم العنوان التالي:</p>
+                <div class="address-container">
+                    <input type="text" class="address-input" value="FCF1x2y3z4a5b6c7d8e9f0g1h2i3j4k5l6m7n8o9p0" readonly>
+                    <button class="copy-btn" onclick="copyAddress()">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                </div>
+                <div class="warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p>تأكد من إرسال عملات FCF فقط إلى هذا العنوان</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal السحب -->
+    <div id="withdrawModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>سحب FCF</h3>
+                <button class="close-btn" onclick="closeModal('withdrawModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label>عنوان المحفظة</label>
+                    <input type="text" placeholder="أدخل عنوان محفظة FCF">
+                </div>
+                <div class="input-group">
+                    <label>المبلغ (FCF)</label>
+                    <input type="number" placeholder="أدخل المبلغ" step="0.01" min="0.01">
+                </div>
+                <div class="warning">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p>الحد الأدنى للسحب هو 0.01 FCF</p>
+                </div>
+                <button class="confirm-btn">
+                    <i class="fas fa-paper-plane"></i>
+                    تأكيد السحب
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal دعوة الأصدقاء -->
+    <div id="inviteModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>دعوة الأصدقاء</h3>
+                <button class="close-btn" onclick="closeModal('inviteModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>شارك رابط الإحالة الخاص بك:</p>
+                <div class="address-container">
+                    <input type="text" class="address-input" value="https://fcf-app.com/ref/USER123" readonly>
+                    <button class="copy-btn" onclick="copyReferralLink()">
+                        <i class="fas fa-copy"></i>
+                    </button>
+                </div>
+                <div class="share-buttons">
+                    <button class="share-btn whatsapp" onclick="shareToWhatsApp()">
+                        <i class="fab fa-whatsapp"></i>
+                        واتساب
+                    </button>
+                    <button class="share-btn telegram" onclick="shareToTelegram()">
+                        <i class="fab fa-telegram"></i>
+                        تيليجرام
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal الاستثمار -->
+    <div id="investmentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>الاستثمار والأرباح</h3>
+                <button class="close-btn" onclick="closeModal('investmentModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="staking-overview">
+                    <h4 style="color: var(--secondary-color); margin-bottom: 15px;">نظرة عامة على الاستثمار</h4>
+                    
+                    <div class="staking-stats" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 20px;">
+                        <div style="background: rgba(255, 215, 0, 0.1); border-radius: 8px; padding: 12px; text-align: center;">
+                            <div style="color: var(--secondary-color); font-weight: 600; margin-bottom: 5px;">المبلغ المستثمر</div>
+                            <div style="color: var(--text-primary); font-size: 1.1rem;" id="stakedAmount">0.00 FCF</div>
+                        </div>
+                        <div style="background: rgba(255, 215, 0, 0.1); border-radius: 8px; padding: 12px; text-align: center;">
+                            <div style="color: var(--secondary-color); font-weight: 600; margin-bottom: 5px;">الأرباح المتراكمة</div>
+                            <div style="color: var(--text-primary); font-size: 1.1rem;" id="earnedRewards">0.0000 FCF</div>
+                        </div>
+                        <div style="background: rgba(255, 215, 0, 0.1); border-radius: 8px; padding: 12px; text-align: center;">
+                            <div style="color: var(--secondary-color); font-weight: 600; margin-bottom: 5px;">معدل الفائدة السنوي</div>
+                            <div style="color: var(--text-primary); font-size: 1.1rem;">12%</div>
+                        </div>
+                    </div>
+
+                    <div class="staking-actions" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 20px;">
+                        <button class="action-btn" style="background: linear-gradient(135deg, var(--accent-color) 0%, #3A7BD5 100%); color: var(--text-primary); height: 40px; font-size: 0.9rem;" onclick="openStakeModal()">
+                            <i class="fas fa-plus"></i>
+                            استثمار FCF
+                        </button>
+                        <button class="action-btn" style="background: linear-gradient(135deg, var(--warning-color) 0%, #FF4757 100%); color: var(--text-primary); height: 40px; font-size: 0.9rem;" onclick="unstakeTokens()">
+                            <i class="fas fa-minus"></i>
+                            سحب الاستثمار
+                        </button>
+                        <button class="action-btn" style="background: linear-gradient(135deg, var(--secondary-color) 0%, #FFA500 100%); color: var(--primary-color); height: 40px; font-size: 0.9rem;" onclick="claimRewards()">
+                            <i class="fas fa-gift"></i>
+                            استلام الأرباح
+                        </button>
+                    </div>
+
+                    <div class="staking-info">
+                        <h4 style="color: var(--secondary-color); margin-bottom: 10px;">معلومات الاستثمار</h4>
+                        <ul style="color: var(--text-secondary); font-size: 0.85rem; line-height: 1.6;">
+                            <li>• يمكنك استثمار عملات FCF الخاصة بك والحصول على فوائد يومية بمعدل 12% سنوياً</li>
+                            <li>• يتم حساب الأرباح كل 24 ساعة ويمكنك استلامها في أي وقت</li>
+                            <li>• يمكنك سحب استثمارك في أي وقت دون رسوم إضافية</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal استثمار FCF -->
+    <div id="stakeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>استثمار FCF</h3>
+                <button class="close-btn" onclick="closeModal('stakeModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label>المبلغ المراد استثماره (FCF)</label>
+                    <input type="number" id="stakeAmount" placeholder="أدخل المبلغ" step="0.01" min="0.01">
+                </div>
+                <div style="background: rgba(255, 215, 0, 0.1); border-radius: 8px; padding: 12px; margin-bottom: 15px;">
+                    <div style="color: var(--secondary-color); font-weight: 600; margin-bottom: 5px;">الرصيد المتاح: <span id="availableBalance">1.00 FCF</span></div>
+                </div>
+                
+                <div class="profit-prediction" style="margin-bottom: 20px;">
+                    <h4 style="color: var(--secondary-color); margin-bottom: 10px;">توقع الأرباح:</h4>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+                        <div style="background: rgba(255, 215, 0, 0.1); border-radius: 8px; padding: 10px; text-align: center;">
+                            <div style="color: var(--text-secondary); font-size: 0.8rem;">يومياً</div>
+                            <div style="color: var(--secondary-color); font-weight: 600;" id="dailyProfit">0 FCF</div>
+                        </div>
+                        <div style="background: rgba(255, 215, 0, 0.1); border-radius: 8px; padding: 10px; text-align: center;">
+                            <div style="color: var(--text-secondary); font-size: 0.8rem;">شهرياً</div>
+                            <div style="color: var(--secondary-color); font-weight: 600;" id="monthlyProfit">0 FCF</div>
+                        </div>
+                        <div style="background: rgba(255, 215, 0, 0.1); border-radius: 8px; padding: 10px; text-align: center;">
+                            <div style="color: var(--text-secondary); font-size: 0.8rem;">سنوياً</div>
+                            <div style="color: var(--secondary-color); font-weight: 600;" id="yearlyProfit">0 FCF</div>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="confirm-btn" onclick="confirmStake()">
+                    <i class="fas fa-check"></i>
+                    تأكيد الاستثمار
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- باقي النوافذ المنبثقة -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>الملف الشخصي</h3>
+                <button class="close-btn" onclick="closeModal('profileModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="profile-info">
+                    <div class="input-group">
+                        <label>الاسم</label>
+                        <input type="text" id="userName" placeholder="أدخل اسمك">
+                    </div>
+                    <div class="input-group">
+                        <label>البريد الإلكتروني</label>
+                        <input type="email" id="userEmail" placeholder="أدخل بريدك الإلكتروني">
+                    </div>
+                    <div class="input-group">
+                        <label>رقم الهاتف</label>
+                        <input type="tel" id="userPhone" placeholder="أدخل رقم هاتفك">
+                    </div>
+                    <button class="confirm-btn">
+                        <i class="fas fa-save"></i>
+                        حفظ التغييرات
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="securityModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>الأمان</h3>
+                <button class="close-btn" onclick="closeModal('securityModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="security-options">
+                    <div class="setting-item" onclick="toggleTwoFA()">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>المصادقة الثنائية</span>
+                        <i class="fas fa-toggle-off" id="twoFAToggle"></i>
+                    </div>
+                    <div class="setting-item" onclick="changePassword()">
+                        <i class="fas fa-key"></i>
+                        <span>تغيير كلمة المرور</span>
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                    <div class="setting-item" onclick="viewLoginHistory()">
+                        <i class="fas fa-history"></i>
+                        <span>سجل تسجيل الدخول</span>
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="languageModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>اللغة</h3>
+                <button class="close-btn" onclick="closeModal('languageModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="language-options">
+                    <div class="setting-item active" onclick="changeLanguage('ar')">
+                        <i class="fas fa-globe"></i>
+                        <span>العربية</span>
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <div class="setting-item" onclick="changeLanguage('en')">
+                        <i class="fas fa-globe"></i>
+                        <span>English</span>
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="supportModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>الدعم الفني</h3>
+                <button class="close-btn" onclick="closeModal('supportModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="support-options">
+                    <div class="setting-item" onclick="openChat()">
+                        <i class="fas fa-comments"></i>
+                        <span>الدردشة المباشرة</span>
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                    <div class="setting-item" onclick="sendEmail()">
+                        <i class="fas fa-envelope"></i>
+                        <span>إرسال بريد إلكتروني</span>
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                    <div class="setting-item" onclick="viewFAQ()">
+                        <i class="fas fa-question-circle"></i>
+                        <span>الأسئلة الشائعة</span>
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="notificationsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>الإشعارات</h3>
+                <button class="close-btn" onclick="closeModal('notificationsModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="notification-settings">
+                    <div class="setting-item" onclick="toggleNotification('mining')">
+                        <i class="fas fa-pickaxe"></i>
+                        <span>إشعارات التعدين</span>
+                        <i class="fas fa-toggle-on" id="miningNotifications"></i>
+                    </div>
+                    <div class="setting-item" onclick="toggleNotification('rewards')">
+                        <i class="fas fa-gift"></i>
+                        <span>إشعارات المكافآت</span>
+                        <i class="fas fa-toggle-on" id="rewardsNotifications"></i>
+                    </div>
+                    <div class="setting-item" onclick="toggleNotification('referrals')">
+                        <i class="fas fa-users"></i>
+                        <span>إشعارات الإحالة</span>
+                        <i class="fas fa-toggle-on" id="referralNotifications"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة المكافآت والجوائز -->
+    <div id="rewardsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>المكافآت والجوائز</h3>
+                <button class="close-btn" onclick="closeModal('rewardsModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="rewards-section">
+                    <div class="daily-rewards">
+                        <h4><i class="fas fa-calendar-day"></i> المكافأة اليومية</h4>
+                        <div class="reward-card">
+                            <div class="reward-info">
+                                <div class="reward-amount">0.1 FCF</div>
+                                <div class="reward-desc">مكافأة تسجيل الدخول اليومي</div>
+                            </div>
+                            <button class="claim-btn" id="dailyRewardBtn" onclick="claimDailyReward()">
+                                <i class="fas fa-gift"></i>
+                                استلام
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="weekly-rewards">
+                        <h4><i class="fas fa-calendar-week"></i> المكافأة الأسبوعية</h4>
+                        <div class="reward-card">
+                            <div class="reward-info">
+                                <div class="reward-amount">1.0 FCF</div>
+                                <div class="reward-desc">مكافأة الأسبوع الكامل</div>
+                            </div>
+                            <button class="claim-btn" id="weeklyRewardBtn" onclick="claimWeeklyReward()">
+                                <i class="fas fa-trophy"></i>
+                                استلام
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="streak-rewards">
+                        <h4><i class="fas fa-fire"></i> سلسلة الأيام</h4>
+                        <div class="streak-info">
+                            <div class="streak-counter">
+                                <span class="streak-number" id="streakDays">0</span>
+                                <span class="streak-label">يوم متتالي</span>
+                            </div>
+                            <div class="streak-bonus">
+                                مكافأة إضافية: <span id="streakBonus">0.05</span> FCF
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الإنجازات -->
+    <div id="achievementsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>الإنجازات</h3>
+                <button class="close-btn" onclick="closeModal('achievementsModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="achievements-grid">
+                    <div class="achievement-item unlocked">
+                        <div class="achievement-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="achievement-info">
+                            <h4>مرحباً بك</h4>
+                            <p>انضم إلى منصة FCF</p>
+                            <div class="achievement-reward">+0.5 FCF</div>
+                        </div>
+                    </div>
+                    
+                    <div class="achievement-item" id="firstMineAchievement">
+                        <div class="achievement-icon">
+                            <i class="fas fa-pickaxe"></i>
+                        </div>
+                        <div class="achievement-info">
+                            <h4>أول تعدين</h4>
+                            <p>أكمل أول عملية تعدين</p>
+                            <div class="achievement-reward">+0.2 FCF</div>
+                        </div>
+                    </div>
+                    
+                    <div class="achievement-item" id="firstReferralAchievement">
+                        <div class="achievement-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="achievement-info">
+                            <h4>أول إحالة</h4>
+                            <p>ادع صديقك الأول</p>
+                            <div class="achievement-reward">+0.3 FCF</div>
+                        </div>
+                    </div>
+                    
+                    <div class="achievement-item" id="investorAchievement">
+                        <div class="achievement-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="achievement-info">
+                            <h4>المستثمر</h4>
+                            <p>ابدأ أول استثمار</p>
+                            <div class="achievement-reward">+0.5 FCF</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة الإحصائيات التفصيلية -->
+    <div id="analyticsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>الإحصائيات التفصيلية</h3>
+                <button class="close-btn" onclick="closeModal('analyticsModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="analytics-section">
+                    <div class="analytics-grid">
+                        <div class="analytics-card">
+                            <div class="analytics-header">
+                                <i class="fas fa-coins"></i>
+                                <span>إجمالي الأرباح</span>
+                            </div>
+                            <div class="analytics-value" id="totalEarnings">0.00 FCF</div>
+                            <div class="analytics-change positive">+15.2% هذا الشهر</div>
+                        </div>
+                        
+                        <div class="analytics-card">
+                            <div class="analytics-header">
+                                <i class="fas fa-clock"></i>
+                                <span>ساعات التعدين</span>
+                            </div>
+                            <div class="analytics-value" id="miningHours">0</div>
+                            <div class="analytics-change">إجمالي الساعات</div>
+                        </div>
+                        
+                        <div class="analytics-card">
+                            <div class="analytics-header">
+                                <i class="fas fa-percentage"></i>
+                                <span>معدل النمو</span>
+                            </div>
+                            <div class="analytics-value" id="growthRate">+12.5%</div>
+                            <div class="analytics-change positive">آخر 30 يوم</div>
+                        </div>
+                        
+                        <div class="analytics-card">
+                            <div class="analytics-header">
+                                <i class="fas fa-star"></i>
+                                <span>نقاط الولاء</span>
+                            </div>
+                            <div class="analytics-value" id="loyaltyPoints">150</div>
+                            <div class="analytics-change">نقطة متاحة</div>
+                        </div>
+                    </div>
+                    
+                    <div class="performance-chart">
+                        <h4>أداء الأسبوع الماضي</h4>
+                        <canvas id="performanceChart" width="300" height="150"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="aboutModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>حول التطبيق</h3>
+                <button class="close-btn" onclick="closeModal('aboutModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="about-info" style="text-align: center;">
+                    <div style="font-size: 3rem; color: var(--secondary-color); margin-bottom: 15px;">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3 style="color: var(--secondary-color); margin-bottom: 10px;">Financial Freedom (FCF)</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 20px;">الإصدار 1.0.0</p>
+                    <p style="color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px;">
+                        تطبيق تعدين واستثمار عملة FCF الرقمية. ابدأ رحلتك نحو الحرية المالية من خلال تعدين العملات والاستثمار الذكي.
+                    </p>
+                    <div style="background: rgba(255, 215, 0, 0.1); border-radius: 8px; padding: 15px;">
+                        <p style="color: var(--text-secondary); font-size: 0.85rem;">
+                            تم تطوير هذا التطبيق بواسطة Manus AI
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
